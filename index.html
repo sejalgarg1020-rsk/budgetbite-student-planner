@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BudgetBite — Student Meal &amp; Budget Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#summary">Skip to budget summary</a>
+
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-row-top">
+        <a href="#summary" class="brand" aria-label="BudgetBite top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+              <rect width="28" height="28" rx="8" fill="#F25C05" />
+              <path d="M8 14.5C8 18.6421 10.6863 21 14 21C17.3137 21 20 18.6421 20 14.5H8Z" fill="#FFFFFF" />
+              <circle cx="11.5" cy="11" r="2" fill="#FDE68A" />
+              <circle cx="16.5" cy="10.5" r="2.2" fill="#BBF7D0" />
+            </svg>
+          </span>
+          <span class="brand-name">BudgetBite</span>
+        </a>
+
+        <div class="topbar-actions">
+          <span id="demo-data-chip" class="badge badge-info" hidden>Demo data</span>
+          <button type="button" id="load-demo-btn" class="btn btn-secondary btn-sm" title="Load sample demo data">
+            Load demo data
+          </button>
+          <button type="button" id="reset-plan-btn" class="btn btn-ghost btn-sm" title="Clear plan and activity">
+            Reset plan
+          </button>
+        </div>
+      </div>
+
+      <nav class="anchor-nav" aria-label="Page sections">
+        <a class="anchor-link is-active" href="#summary" data-section="summary">Summary</a>
+        <a class="anchor-link" href="#budget" data-section="budget">Budget</a>
+        <a class="anchor-link" href="#meals" data-section="meals">Meals</a>
+        <a class="anchor-link" href="#group" data-section="group">Group</a>
+        <a class="anchor-link" href="#spending" data-section="spending">Spending</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content">
+    <div id="live-banner" class="live-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- 1. Welcome & Today's Budget Summary -->
+    <section id="summary" class="page-section section-hero" aria-labelledby="summary-heading"></section>
+
+    <!-- 2. Set or Edit Budget -->
+    <section id="budget" class="page-section" aria-labelledby="budget-heading"></section>
+
+    <!-- 3. Meal Suggestions -->
+    <section id="meals" class="page-section" aria-labelledby="meals-heading"></section>
+
+    <!-- 4. Group Dinner Planner -->
+    <section id="group" class="page-section" aria-labelledby="group-heading"></section>
+
+    <!-- 5. Spending Review -->
+    <section id="spending" class="page-section" aria-labelledby="spending-heading"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">Sample data. Orders are simulated.</p>
+      <p class="footer-note-sub">Sample listings, prices, and nutrition information.</p>
+    </div>
+  </footer>
+
+  <!-- Modal / Review Panel Overlay -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div
+      id="modal-dialog"
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      tabindex="-1"
+    >
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Review</h2>
+        <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Close panel">
+          &times;
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
